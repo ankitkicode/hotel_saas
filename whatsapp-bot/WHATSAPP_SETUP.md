@@ -31,21 +31,24 @@ WHATSAPP_VERIFY_TOKEN=my_secret_token_123
 - **Test Mode**: Meta provides a free **Test Number** (e.g., `+1 555-0123`). You will see this on the API Setup page under "From".
 - **Production**: You can add your own business number by clicking **Add Phone Number** in the dashboard.
 
-## 4. Expose Local Server (Ngrok)
+## 4. Expose Local Server (Localtunnel)
 Since your bot runs on `localhost`, Meta/WhatsApp cannot reach it. You need a tunnel.
-1. Install [ngrok](https://ngrok.com/download) (or use `npx localtunnel`).
-2. Run ngrok for port 3000:
+1. Open a **new terminal window**.
+2. Run this command:
    ```bash
-   ngrok http 3000
+   npx localtunnel --port 3000
    ```
-3. Copy the `https` URL (e.g., `https://a1b2-c3d4.ngrok-free.app`).
+3. It will generate a URL like `https://warm-river-42.loca.lt`.
+4. **Copy this URL**.
+
+> **Important**: Keep this terminal OPEN. If you close it, the URL stops working.
 
 ## 5. Configure Webhook
 1. Go back to your Meta App Dashboard > **WhatsApp** > **Configuration**.
 2. Find **Webhook** and click **Edit**.
-3. **Callback URL**: Paste your ngrok URL + `/api/webhook`
-   - Example: `https://a1b2-c3d4.ngrok-free.app/api/webhook`
-4. **Verify Token**: Enter the same token from your `.env` (e.g., `my_secret_token_123`).
+3. **Callback URL**: Paste your URL + `/api/webhook`
+   - Example: `https://warm-river-42.loca.lt/api/webhook`
+4. **Verify Token**: `my_secret_token_123` (or whatever is in your .env).
 5. Click **Verify and Save**.
 6. Under **Webhook Fields**, click **Manage** and subscribe to:
    - `messages`

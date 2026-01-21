@@ -24,6 +24,9 @@ const handleIncomingMessage = async (req, res) => {
     res.sendStatus(200);
 
     const body = req.body;
+    console.log('⬇️ [INCOMING WEBHOOK] ⬇️');
+    console.log(JSON.stringify(body, null, 2));
+    console.log('-----------------------------------');
 
     if (body.object === 'whatsapp_business_account') {
         if (body.entry && body.entry[0].changes && body.entry[0].changes[0].value.messages && body.entry[0].changes[0].value.messages[0]) {

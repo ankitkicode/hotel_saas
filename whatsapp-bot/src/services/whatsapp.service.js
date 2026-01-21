@@ -17,12 +17,16 @@ const sendMessage = async (to, type, content) => {
             data.interactive = content;
         }
 
-        await axios.post(url, data, {
+        console.log(`⬆️ [OUTGOING MESSAGE] To: ${to} Type: ${type}`);
+        // console.log(JSON.stringify(data, null, 2)); // Uncomment for full payload
+
+        const response = await axios.post(url, data, {
             headers: {
                 'Authorization': `Bearer ${token}`,
                 'Content-Type': 'application/json'
             }
         });
+        console.log(`✅ Message Sent. ID: ${response.data.messages[0].id}\n`);
     } catch (error) {
         // MOCK MODE for Local Testing
         if (!process.env.WHATSAPP_ACCESS_TOKEN || error.response?.data?.error?.code === 100) {
