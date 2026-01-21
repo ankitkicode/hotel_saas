@@ -7,6 +7,7 @@ const app = express();
 
 const webhookRoutes = require('./routes/webhook.routes');
 const errorHandler = require('./utils/errorHandler');
+const { verifyWebhook, handleIncomingMessage } = require('./controllers/webhook.controller');
 
 // Middleware
 app.use(express.json());
@@ -16,7 +17,9 @@ app.use(helmet());
 app.use(morgan('dev'));
 
 // Routes
-app.use('/api', webhookRoutes);
+app.get('/api/webhook', verifyWebhook);
+app.post('/api/webhook', handleIncomingMessage);
+
 
 app.get('/', (req, res) => {
     res.json({ message: 'WhatsApp Hotel Bot API is running' });
